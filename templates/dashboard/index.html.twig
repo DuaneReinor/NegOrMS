@@ -1,0 +1,170 @@
+{# templates/dashboard/index.html.twig - Localized for Negros Oriental #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOHS — TravelM Admin Dashboard (Negros Oriental)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f6f8fb; }
+    .sidebar { background: #0d6efd; color: white; min-height: 100vh; }
+    .sidebar a { color: rgba(255,255,255,0.95); }
+    .card { border-radius: 12px; }
+    .stat { font-size: 1.6rem; font-weight: 700; }
+    .muted-small { color: #6c757d; font-size: .9rem }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav class="col-md-2 d-none d-md-block sidebar py-4 px-3">
+        <div class="sidebar-sticky">
+          <h4 class="mb-1">TravelM — Negros Oriental</h4>
+          <div class="muted-small mb-3">NOHS Admin Portal</div>
+          <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a class="nav-link" href="#">Dashboard</a></li>
+            <li class="nav-item mb-2"><a class="nav-link" href="#">Trips</a></li>
+            <li class="nav-item mb-2"><a class="nav-link" href="#">Bookings</a></li>
+            <li class="nav-item mb-2"><a class="nav-link" href="#">Students</a></li>
+            <li class="nav-item mb-2"><a class="nav-link" href="#">Reports</a></li>
+            <li class="nav-item mb-2"><a class="nav-link" href="#">Settings</a></li>
+          </ul>
+          <div class="mt-4 small text-muted">© {{ "now"|date("Y") }} TravelM — Negros Oriental</div>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="col-md-10 ms-sm-auto col-lg-10 px-4">
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+          <div>
+            <h1 style="margin-bottom:6px;">TravelM Admin Dashboard</h1>
+            <div class="muted-small">Negros Oriental — Dumaguete, Valencia, Apo Island, Twin Lakes</div>
+          </div>
+
+          <div class="btn-toolbar mb-2 mb-md-0">
+            <div class="btn-group me-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary">Create Trip</button>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <div class="card p-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="text-muted">Total Trips</div>
+                  <div class="stat">{{ totalTrips|default(0) }}</div>
+                </div>
+                <div><i class="bi bi-geo-alt-fill" style="font-size:2rem;color:#0d6efd"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="card p-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="text-muted">Active Bookings (This Week)</div>
+                  <div class="stat">{{ activeBookings|default(0) }}</div>
+                </div>
+                <div><i class="bi bi-calendar-check-fill" style="font-size:2rem;color:#0d6efd"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="card p-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="text-muted">Registered Users (NOHS)</div>
+                  <div class="stat">{{ totalUsers|default(0) }}</div>
+                </div>
+                <div><i class="bi bi-people-fill" style="font-size:2rem;color:#0d6efd"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="card p-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="text-muted">Pending Requests</div>
+                  <div class="stat">{{ pendingRequests|default(0) }}</div>
+                </div>
+                <div><i class="bi bi-envelope-fill" style="font-size:2rem;color:#0d6efd"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Row: Left charts & Right recent activities -->
+        <div class="row">
+          <div class="col-lg-8">
+            <div class="card p-3 mb-4">
+              <h5>Trips Overview (Negros Oriental)</h5>
+              <canvas id="tripsChart" height="120"></canvas>
+            </div>
+
+            <div class="card p-3 mb-4">
+              <h5>Top Local Destinations</h5>
+              <div class="row mt-2">
+                <div class="col-md-6 mb-2">• Dumaguete City</div>
+                <div class="col-md-6 mb-2">• Apo Island (Diving)</div>
+                <div class="col-md-6 mb-2">• Twin Lakes (Bais/Valencia)</div>
+                <div class="col-md-6 mb-2">• Casaroro Falls</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card p-3 mb-4">
+              <h5>Recent Activities</h5>
+              <ul class="list-unstyled">
+                <li>Juan booked Day Trip to Apo Island</li>
+                <li>New student Maria registered (NOHS)</li>
+                <li>Booking #987 canceled — Dumaguete tour</li>
+              </ul>
+            </div>
+
+            <div class="card p-3 mb-4">
+              <h5>Notifications</h5>
+              <p class="small text-muted">You have {{ unreadMessages|default(0) }} unread messages.</p>
+              <p class="small text-muted">Local time (Dumaguete): {{ "now"|date("Y-m-d H:i") }}</p>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('tripsChart');
+    if (ctx) {
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: {{ tripsChartLabels|default(['Week 1','Week 2','Week 3','Week 4'])|json_encode|raw }},
+          datasets: [{
+            label: 'Trips',
+            data: {{ tripsChartData|default([5,12,9,14])|json_encode|raw }},
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
